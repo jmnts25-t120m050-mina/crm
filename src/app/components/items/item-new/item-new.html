@@ -1,0 +1,70 @@
+<div class="card mt-3">
+  <div class="card-header">Registruoti naują įmonę</div>
+  <div class="card-body">
+    <form [formGroup]="newItemForm">
+      <div class="mb-3">
+        <label for="" class="form-label">Įmonės pavadinimas</label>
+        <input type="text" class="form-control" formControlName="company_name">
+      </div>
+      <div class="mb-3">
+        <label for="" class="form-label">Įmonės kodas</label>
+        <input type="number" class="form-control" formControlName="company_code">
+      </div>
+      <div class="mb-3">
+        <label for="" class="form-label">PVM registracijos kodas</label>
+        <input type="text" class="form-control" formControlName="vat_code">
+      </div>
+      <div class="mb-3">
+        <label for="" class="form-label">Adresas</label>
+        <input type="text" class="form-control" formControlName="address">
+      </div>
+      <div class="mb-3">
+        <label for="" class="form-label">El. pašto adresas</label>
+        <input type="email" class="form-control" formControlName="email">
+      </div>
+      <div class="mb-3">
+        <label for="" class="form-label">Telefonas</label>
+        <input type="tel" class="form-control" formControlName="phone">
+      </div>
+      <hr>
+      <div class="mb-3">Kontaktai</div>
+      <div class="mb-3" formArrayName="contacts">
+        @for (_ of contacts; track $index) {
+          <hr>
+          <div [formGroupName]="$index">
+            <div class="mb-3">
+              <label for="" class="form-label">Vardas</label>
+              <input type="text" class="form-control" formControlName="first_name">
+            </div>
+            <div class="mb-3">
+              <label for="" class="form-label">Pavardė</label>
+              <input type="text" class="form-control" formControlName="last_name">
+            </div>
+            <div class="mb-3">
+              <label for="" class="form-label">Pareigos</label>
+              <input type="text" class="form-control" formControlName="position">
+            </div>
+            <div class="mb-3">
+              <label for="" class="form-label">Telefono numeris</label>
+              <input type="tel" class="form-control" formControlName="phone">
+            </div>
+          </div>
+        }
+        <hr>
+        <button type="button" class="btn btn-info me-3"
+                [disabled]="!newItemForm.valid" (click)="addContact()">
+          Pridėti papildomą
+        </button>
+        <button type="button" class="btn btn-danger"
+                [disabled]="!contacts.length" (click)="removeContact()">
+          Pašalinti papildomą
+        </button>
+      </div>
+      <hr>
+      <button type="submit" class="btn btn-success"
+              [disabled]="!newItemForm.valid" (click)="submit()">
+        Registruoti
+      </button>
+    </form>
+  </div>
+</div>
