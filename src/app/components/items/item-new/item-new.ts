@@ -66,4 +66,6 @@ export class ItemNew {
   public submit() {
     console.log(this.newItemForm.value);
   }
+
+  protected readonly consts = consts;
 }
