@@ -1,0 +1,23 @@
+<div class="row mt-3">
+  <div class="col-md-6 offset-md-3 col-xs-12">
+    <div class="card">
+      <div class="card-header">
+        Prisijungimas / Registracija
+      </div>
+      <div class="card-body">
+        <form #authForm="ngForm">
+          <div class="mb-3">
+            <label for="email" class="form-label">El. pašto adresas</label>
+            <input type="email" required email class="form-control" name="email" id="email" [(ngModel)]="email">
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">Slaptažodis</label>
+            <input type="password" required class="form-control" name="password" id="password" [(ngModel)]="password">
+          </div>
+          <button class="btn btn-success" [disabled]="authForm.invalid" (click)="onAuth()">Prisijungti</button>
+          <button class="btn btn-info float-end" [disabled]="authForm.invalid" (click)="onAuth(false)">Registruotis</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

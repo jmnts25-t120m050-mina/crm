@@ -14,5 +14,11 @@
         </li>
       </ul>
     </div>
+    @if (isLogin()) {
+      <a class="btn btn-secondary float-end" href="#" routerLink="auth">Prisijungti</a>
+    }
+    @else {
+      <a class="btn btn-secondary float-end" (click)="onLogout()">Atsijungti</a>
+    }
   </div>
 </nav>

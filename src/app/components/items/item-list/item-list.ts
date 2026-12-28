@@ -2,6 +2,8 @@ import { Component, signal } from '@angular/core';
 import { Item } from '../../../models/item';
 import { ItemService } from '../../../services/item-service';
 import { consts } from '../../../consts';
+import { Router } from '@angular/router';
+import { AuthService } from '../../../services/auth-service';
 
 @Component({
   imports: [],
@@ -13,7 +15,10 @@ export class ItemList {
   public items = signal<Item[]>([]);
   public loading = signal(true);
 
-  constructor(private itemService: ItemService) {
+  constructor(private itemService: ItemService, private router: Router, private auth: AuthService) {
+    if (!auth.loggedIn()) {
+      router.navigate(['/auth']).then(_ => {});
+    }
     this.itemService.get().subscribe({
       next: (data) => {
         this.loading.set(false);

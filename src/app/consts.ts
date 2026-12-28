@@ -11,5 +11,8 @@ export const consts = {
 
   SUBMIT_ERROR: "Serverio klaida įkeliant įrašą",
   SUBMIT_OK: "Įrašas pridėtas sėkmingai",
-  LOAD_ERROR: "Serverio klaida kraunant įrašus"
+  LOAD_ERROR: "Klaida kraunant įrašus. Bandykite prisijungti",
+
+  INVALID_PASSWORD_ERROR: "Neteisingas slaptažodis",
+  GENERIC_AUTH_ERROR: "Serverio klaida prisijungiant"
 };
