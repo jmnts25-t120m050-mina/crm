@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { FormArray, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { consts } from '../../../consts';
@@ -13,6 +13,7 @@ import { Router } from '@angular/router';
 })
 export class ItemNew {
   public newItemForm: FormGroup;
+  public loading = signal(false);
 
   constructor(private itemService: ItemService, private router: Router) {
     this.newItemForm = new FormGroup({
@@ -66,12 +67,21 @@ export class ItemNew {
   }
 
   public submit() {
+    this.loading.set(true);
     this.itemService.add(this.newItemForm.value).subscribe({
       next: () => {
+        this.loading.set(false);
+        /* requestAnimationFrame(() => {
+          setTimeout(() => {
+            alert(consts.SUBMIT_OK);
+            this.router.navigate(['']).then((_) => {});
+          }, 0);
+        }); */
         alert(consts.SUBMIT_OK);
         this.router.navigate(['']).then((_) => {});
       },
       error: () => {
+        this.loading.set(false);
         alert(consts.SUBMIT_ERROR);
       }
     });

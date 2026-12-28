@@ -11,13 +11,16 @@ import { consts } from '../../../consts';
 })
 export class ItemList {
   public items = signal<Item[]>([]);
+  public loading = signal(true);
 
   constructor(private itemService: ItemService) {
     this.itemService.get().subscribe({
       next: (data) => {
+        this.loading.set(false);
         this.items.set(data);
       },
       error: () => {
+        this.loading.set(false);
         alert(consts.LOAD_ERROR);
       }
     });

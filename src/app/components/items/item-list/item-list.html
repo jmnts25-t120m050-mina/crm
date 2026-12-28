@@ -1,5 +1,9 @@
 <div class="card mt-3">
-  <div class="card-header">Klientų sąrašas</div>
+  <div class="card-header">Klientų sąrašas
+    @if (loading()) {
+      <div class="spinner-border spinner-border-sm float-end"></div>
+    }
+  </div>
   <div class="card-body">
     <table class="table">
       <thead>

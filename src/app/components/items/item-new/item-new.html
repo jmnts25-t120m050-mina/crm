@@ -1,5 +1,9 @@
 <div class="card mt-3">
-  <div class="card-header">Registruoti naują įmonę</div>
+  <div class="card-header">Registruoti naują įmonę
+    @if (loading()) {
+      <div class="spinner-border spinner-border-sm float-end"></div>
+    }
+  </div>
   <div class="card-body">
     <form [formGroup]="newItemForm">
       <div class="mb-3">
