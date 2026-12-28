@@ -1,0 +1,38 @@
+<div class="card mt-3">
+  <div class="card-header">Klientų sąrašas</div>
+  <div class="card-body">
+    <table class="table">
+      <thead>
+      <tr>
+        <!--th></th-->
+        <th>Įmonės pavadinimas</th>
+        <th>Įmonės kodas</th>
+        <th>PVM registracijos kodas</th>
+        <th>Adresas</th>
+        <th>El. pašto adresas</th>
+        <th>Telefonas</th>
+        <th>Kontaktai</th>
+      </tr>
+      </thead>
+      <tbody>
+      @for (item of items(); track item.id) {
+        <tr>
+          <!--td>{{ item.id }}</td-->
+          <td>{{ item.company_name }}</td>
+          <td>{{ item.company_code }}</td>
+          <td>{{ item.vat_code }}</td>
+          <td>{{ item.address }}</td>
+          <td>{{ item.email }}</td>
+          <td>{{ item.phone }}</td>
+          <td>
+            @for (contact of item.contacts; track $index) {
+              <span>{{ contact.first_name }} {{ contact.last_name }}@if (contact.position) {, {{ contact.position }}}@if (contact.phone) {, {{ contact.phone }}}<br></span>
+            }
+          </td>
+        </tr>
+      }
+      </tbody>
+    </table>
+  @if (!items() || items().length == 0) { Įrašų nerasta }
+  </div>
+</div>

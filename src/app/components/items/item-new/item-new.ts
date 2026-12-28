@@ -2,6 +2,8 @@ import { Component } from '@angular/core';
 import { FormArray, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { consts } from '../../../consts';
+import { ItemService } from '../../../services/item-service';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [ReactiveFormsModule, CommonModule],
@@ -12,7 +14,7 @@ import { consts } from '../../../consts';
 export class ItemNew {
   public newItemForm: FormGroup;
 
-  constructor() {
+  constructor(private itemService: ItemService, private router: Router) {
     this.newItemForm = new FormGroup({
       company_name: new FormControl(
         null,
@@ -64,7 +66,15 @@ export class ItemNew {
   }
 
   public submit() {
-    console.log(this.newItemForm.value);
+    this.itemService.add(this.newItemForm.value).subscribe({
+      next: () => {
+        alert(consts.SUBMIT_OK);
+        this.router.navigate(['']).then((_) => {});
+      },
+      error: () => {
+        alert(consts.SUBMIT_ERROR);
+      }
+    });
   }
 
   protected readonly consts = consts;
